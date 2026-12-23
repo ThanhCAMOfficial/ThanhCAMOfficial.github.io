@@ -81,6 +81,7 @@
     .hero-status-list .status.foundation::before { background: #79c9c1; }
     .hero-status-list .status.finishing::before { background: #b8ef63; }
     .hero-status-list .status.developing::before { background: #e3ab62; }
+    .hero-status-list .status.done::before { background: #b8ef63; }
     .axis { position: absolute; right: -8px; bottom: 12px; width: 118px; height: 118px; border-radius: 50%; border: 1px solid var(--line); background: rgba(6,20,17,.9); color: var(--lime); font: 700 .68rem ui-monospace, monospace; }
     .axis i { position: absolute; left: 50%; bottom: 50%; width: 1px; height: 38px; background: currentColor; transform-origin: bottom; }
     .axis i:nth-child(2) { color: var(--cyan); transform: rotate(120deg); }
@@ -111,6 +112,7 @@
     .status.foundation::before { background: #3b7774; }
     .status.finishing::before { background: #678d1f; }
     .status.developing::before { background: #9b651e; }
+    .status.done::before { background: #678d1f; }
     .tool h3 { margin: 54px 0 14px; color: #10221b; font-size: clamp(1.5rem, 2.5vw, 2.3rem); letter-spacing: -.035em; }
     .tool p { color: #5c6d65; max-width: 47ch; margin-bottom: 0; }
     .tool small { display: block; margin-top: 22px; color: #2f4c3f; }
@@ -258,12 +260,12 @@
         <aside class="hero-status" aria-labelledby="hero-status-title">
           <div class="hero-status-head"><h2 id="hero-status-title">Trạng thái hiện tại</h2><p>Cùng tên và trạng thái như mục Công cụ bên dưới.</p></div>
           <ol class="hero-status-list">
-            <li><span class="index">01</span><span class="name">Part Analyzer</span><span class="status foundation">Đã có nền tảng</span></li>
-            <li><span class="index">02</span><span class="name">Auto Drawing</span><span class="status finishing">Đang hoàn thiện</span></li>
-            <li><span class="index">03</span><span class="name">AutoCAM</span><span class="status developing">Đang phát triển</span></li>
-            <li><span class="index">04</span><span class="name">Nesting</span><span class="status developing">Đang phát triển</span></li>
-            <li><span class="index">05</span><span class="name">Smart Selection</span><span class="status foundation">Đã có nền tảng</span></li>
-            <li><span class="index">06</span><span class="name">Body Normalize</span><span class="status developing">Đang phát triển</span></li>
+            <li><span class="index">01</span><span class="name">Part Analyzer</span><span class="status done">Đã hoàn thành</span></li>
+            <li><span class="index">02</span><span class="name">Auto Drawing</span><span class="status done">Đã hoàn thành</span></li>
+            <li><span class="index">03</span><span class="name">AutoCAM</span><span class="status done">Đã hoàn thành</span></li>
+            <li><span class="index">04</span><span class="name">Nesting</span><span class="status done">Đã hoàn thành</span></li>
+            <li><span class="index">05</span><span class="name">Smart Selection</span><span class="status done">Đã hoàn thành</span></li>
+            <li><span class="index">06</span><span class="name">Body Normalize</span><span class="status done">Đã hoàn thành</span></li>
           </ol>
         </aside>
       </div>
@@ -311,16 +313,16 @@
     <section id="tools">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="kicker">Hệ công cụ ThanhCAM</div><h2>Sáu hướng công việc.<br>Một nền tảng chung.</h2></div>
-          <p class="section-copy">ThanhCAM hướng tới việc phân tích mô hình một lần, chuẩn hóa kết quả và đưa dữ liệu đó đến những công cụ cần dùng — thay vì tạo nhiều luồng xử lý rời rạc.</p>
+          <div><div class="kicker">Hệ công cụ ThanhCAM</div><h2>Sáu công cụ chính.<br>Một nền tảng chung.</h2></div>
+          <p class="section-copy">Phân tích mô hình một lần, chuẩn hóa kết quả và đưa dữ liệu đó đến những công cụ cần dùng. Toàn bộ ribbon có <b>98 nút</b> trên ba tab TC Model, TC CAM, TC Drawing — <a href="/cong-cu/">xem danh sách đầy đủ</a>.</p>
         </div>
         <div class="tool-grid">
-          <article class="tool"><div class="tool-top"><span>01 / ANALYSIS</span><span class="status foundation">Đã có nền tảng</span></div><h3>Part Analyzer</h3><p>Đọc Body, Face và các đặc trưng hình học để tạo một kết quả phân tích có cấu trúc, phục vụ tra cứu, nhóm và những bước phía sau.</p><small>Trọng tâm: dữ liệu chi tiết nhất quán.</small></article>
-          <article class="tool"><div class="tool-top"><span>02 / DRAWING</span><span class="status finishing">Đang hoàn thiện</span></div><h3>Auto Drawing</h3><p>Hỗ trợ tạo và bố trí hình chiếu, kích thước và thành phần bản vẽ theo cấu hình đã xác định.</p><small>Đang tiếp tục kiểm tra các tình huống NX thực tế.</small></article>
-          <article class="tool"><div class="tool-top"><span>03 / CAM</span><span class="status developing">Đang phát triển</span></div><h3>AutoCAM</h3><p>Hướng tới quy trình chuẩn bị gia công có kiểm soát: yêu cầu công nghệ, dụng cụ, cấu hình và kiểm tra tính phù hợp.</p><small>Không quảng bá là quy trình tự động hoàn chỉnh.</small></article>
-          <article class="tool"><div class="tool-top"><span>04 / NESTING</span><span class="status developing">Đang phát triển</span></div><h3>Nesting</h3><p>Chuẩn bị dữ liệu chi tiết dạng tấm, xác định chiều dày và hướng đặt để xem trước việc sắp xếp trên phôi.</p><small>Hiện tập trung vào dữ liệu đầu vào và trải nghiệm kiểm tra.</small></article>
-          <article class="tool"><div class="tool-top"><span>05 / SELECTION</span><span class="status foundation">Đã có nền tảng</span></div><h3>Smart Selection</h3><p>Kết nối lựa chọn trong ThanhCAM và lựa chọn native của NX, giúp tìm và đưa đúng đối tượng vào ngữ cảnh làm việc.</p><small>Trọng tâm: đúng đối tượng, đúng quyền sở hữu lựa chọn.</small></article>
-          <article class="tool"><div class="tool-top"><span>06 / NORMALIZE</span><span class="status developing">Đang phát triển</span></div><h3>Body Normalize</h3><p>Hướng tới chuẩn hóa dữ liệu Body và định hướng hình học để những công cụ phía sau nhận đầu vào rõ ràng hơn.</p><small>Phạm vi còn được kiểm chứng trước khi mở rộng.</small></article>
+          <article class="tool"><div class="tool-top"><span>01 / ANALYSIS</span><span class="status done">Đã hoàn thành</span></div><h3>Part Analyzer</h3><p>Đọc Body, Face và các đặc trưng hình học thành một kết quả phân tích có cấu trúc, phục vụ tra cứu, nhóm và những bước phía sau.</p><small>Trọng tâm: dữ liệu chi tiết nhất quán.</small></article>
+          <article class="tool"><div class="tool-top"><span>02 / DRAWING</span><span class="status done">Đã hoàn thành</span></div><h3>Auto Drawing</h3><p>Tạo tờ bản vẽ từ mô hình: hình chiếu, kích thước, bảng toạ độ lỗ, chú thích ren, dung sai và chọn khổ giấy theo cấu hình.</p><small>Có Check Drawing để kiểm tra bản vẽ sau khi tạo.</small></article>
+          <article class="tool"><div class="tool-top"><span>03 / CAM</span><span class="status done">Đã hoàn thành</span></div><h3>AutoCAM</h3><p>Từ hình học tạo nguyên công phay và khoan, xem trước trong bảng nguyên công rồi Apply; Ctrl+Z hoàn tác. Kèm CAM Manager, Sync Cutting Data và phiếu gia công.</p><small>Người dùng vẫn kiểm tra đường dao trước khi chạy máy.</small></article>
+          <article class="tool"><div class="tool-top"><span>04 / NESTING</span><span class="status done">Đã hoàn thành</span></div><h3>Nesting</h3><p>Chuẩn bị chi tiết dạng tấm, xác định chiều dày và hướng đặt, xem trước việc sắp xếp trên phôi bằng hình 3D thật của chi tiết.</p><small>Báo ngay khi thiếu Body trong vùng chọn.</small></article>
+          <article class="tool"><div class="tool-top"><span>05 / SELECTION</span><span class="status done">Đã hoàn thành</span></div><h3>Smart Selection</h3><p>Kết nối lựa chọn trong ThanhCAM và lựa chọn native của NX, giúp tìm và đưa đúng đối tượng vào ngữ cảnh làm việc.</p><small>Trọng tâm: đúng đối tượng, đúng quyền sở hữu lựa chọn.</small></article>
+          <article class="tool"><div class="tool-top"><span>06 / NORMALIZE</span><span class="status done">Đã hoàn thành</span></div><h3>Body Normalize</h3><p>Chọn một mặt hướng lên và điểm gốc, xem trước rồi OK: Body nằm phẳng, đúng gốc toạ độ. Làm được cho nhiều Body cùng lúc.</p><small>Thay cho việc xoay tay từng bước bằng Move Object.</small></article>
         </div>
       </div>
     </section>

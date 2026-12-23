@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Công cụ ThanhCAM cho Siemens NX 12: 98 nút trên 3 tab ribbon (TC Model, TC CAM, TC Drawing) — chọn, dựng, sửa khối, AutoCAM, Auto Drawing, Nesting. Có nút miễn phí.">
+  <title>Công cụ ThanhCAM: 98 nút cho Siemens NX 12</title>
+  <link rel="canonical" href="https://thanhcam.com/cong-cu/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thanhcam.com/cong-cu/">
+  <meta property="og:title" content="Công cụ ThanhCAM: 98 nút cho Siemens NX 12">
+  <meta property="og:description" content="3 tab ribbon, 39 nút miễn phí, các gói Model, Analyze, Drawing, CAM.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/huong-dan/style.css">
+  <style>
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; }
+    .stats li { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; color: #dbe9df; }
+    .stats b { display: block; color: var(--lime); font: 800 1.8rem/1.1 ui-monospace, Consolas, monospace; }
+    .stats span { font-size: .82rem; color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 12px; background: #fff; font-size: .88rem; color: var(--soft); }
+    .legend i { font-style: normal; display: inline-flex; align-items: center; gap: 6px; }
+    .pk { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+    .legend .pk { margin: 0; }
+    .pk.free { background: #5fa81e; } .pk.model { background: #2a7fb8; } .pk.analyze { background: #8a5cc2; } .pk.drawing { background: #d1862a; } .pk.cam { background: #c24a4a; }
+    .finder { position: sticky; top: 64px; z-index: 5; margin: 22px 0 0; padding: 10px 0; background: #f7f9f6; }
+    .finder input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #b9cbbf; border-radius: 10px; font: inherit; background: #fff; }
+    .tab-block { margin-top: 44px; scroll-margin-top: 130px; }
+    .tab-block h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 4px; }
+    .tab-block h2 small { color: var(--soft); font: 700 .8rem ui-monospace, monospace; }
+    .tab-lead { margin: 0 0 14px; color: var(--soft); }
+    .ribbon-shot { margin: 0 0 16px; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: #fff; }
+    .ribbon-shot a { display: block; overflow-x: auto; }
+    .ribbon-shot img { width: 100%; min-width: 720px; height: auto; }
+    .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .group { border: 1px solid var(--rule); border-radius: 12px; background: #fff; padding: 14px 16px; }
+    .group h3 { display: flex; justify-content: space-between; margin: 0 0 8px; font-size: .98rem; }
+    .group h3 span { color: var(--soft); font: 700 .74rem ui-monospace, monospace; }
+    .group ul { margin: 0; padding: 0; list-style: none; }
+    .group li { display: flex; align-items: center; padding: 3px 0; font-size: .9rem; color: #26392f; }
+    li.hide, .group.hide { display: none; }
+    .nojs-hide { display: none; }
+    .pkgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 16px 0; }
+    .pkg { border: 1px solid var(--rule); border-radius: 12px; padding: 16px; background: #fff; }
+    .pkg h3 { margin: 0 0 4px; display: flex; align-items: center; }
+    .pkg p { margin: 0; font-size: .9rem; color: var(--soft); }
+    .pkg b { font: 800 1.4rem ui-monospace, monospace; color: var(--body); }
+    .hl { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 16px 0; }
+    .hl article { border: 1px solid var(--rule); border-radius: 12px; padding: 18px; background: #fff; }
+    .hl h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .hl p { margin: 0 0 8px; font-size: .92rem; color: var(--soft); }
+    .hl .tag { font: 700 .7rem ui-monospace, monospace; color: #3f5f12; }
+    @media (max-width: 640px) { .finder { top: 64px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark">TC</span><span>Thanh<b>CAM</b></span></a><nav class="header-nav"><a href="/">Trang chủ</a><a href="/cong-cu/">Công cụ</a><a href="/huong-dan/">Hướng dẫn</a><a href="/video/">Video</a><a href="/tai-ve/">Tải về</a></nav></div></header>
+
+  <section class="hero"><div class="wrap">
+    <div class="crumb">ThanhCAM / Công cụ</div>
+    <h1>98 nút ThanhCAM trên ribbon NX 12</h1>
+    <p class="lead">ThanhCAM thêm ba tab vào Siemens NX: <b>TC Model</b> cho thiết kế và kiểm tra, <b>TC CAM</b> cho gia công, <b>TC Drawing</b> cho bản vẽ. Trang này liệt kê đúng những nút có trên ribbon, theo từng nhóm.</p>
+    <ul class="stats">
+      <li><b>98</b><span>nút trên 3 tab</span></li>
+      <li><b>39</b><span>nút miễn phí</span></li>
+      <li><b>4</b><span>gói trả phí: Model, Analyze, Drawing, CAM</span></li>
+      <li><b>NX 12</b><span>bản đã kiểm thử</span></li>
+    </ul>
+  </div></section>
+
+  <main class="wrap">
+    <div class="legend" aria-label="Chú thích gói">
+      <i><span class="pk free"></span>Miễn phí (39)</i>
+      <i><span class="pk model"></span>Gói Model (16)</i>
+      <i><span class="pk analyze"></span>Gói Analyze (6)</i>
+      <i><span class="pk drawing"></span>Gói Drawing (14)</i>
+      <i><span class="pk cam"></span>Gói CAM (23)</i>
+    </div>
+
+    <div class="finder"><label class="nojs-hide" for="q" id="qlabel">Tìm nút</label><input id="q" type="search" placeholder="Tìm nút, ví dụ: hole, layer, drawing…" autocomplete="off" aria-label="Tìm nút"></div>
+
+    <section class="tab-block" id="tc-model">
+      <h2>TC Model <small>60 nút</small></h2>
+      <p class="tab-lead">Chọn, dựng, tạo lỗ, sửa khối, kiểm tra và đo.</p>
+      <div class="groups">
+        <div class="group"><h3>Select <span>4</span></h3><ul>
+          <li data-name="similar body"><span class="pk free" title="Miễn phí"></span>Similar Body</li>
+          <li data-name="similar face"><span class="pk model" title="Model"></span>Similar Face</li>
+          <li data-name="similar curve"><span class="pk model" title="Model"></span>Similar Curve</li>
+          <li data-name="smart select"><span class="pk model" title="Model"></span>Smart Select</li>
+        </ul></div>
+        <div class="group"><h3>Design <span>5</span></h3><ul>
+          <li data-name="smart box"><span class="pk model" title="Model"></span>Smart Box</li>
+          <li data-name="bean slot"><span class="pk free" title="Miễn phí"></span>Bean Slot</li>
+          <li data-name="create electrode"><span class="pk free" title="Miễn phí"></span>Create Electrode</li>
+          <li data-name="split body"><span class="pk free" title="Miễn phí"></span>Split Body</li>
+          <li data-name="remove parameters"><span class="pk free" title="Miễn phí"></span>Remove Parameters</li>
+        </ul></div>
+        <div class="group"><h3>Curve <span>3</span></h3><ul>
+          <li data-name="create curve"><span class="pk free" title="Miễn phí"></span>Create Curve</li>
+          <li data-name="draw circle"><span class="pk free" title="Miễn phí"></span>Draw Circle</li>
+          <li data-name="center line"><span class="pk free" title="Miễn phí"></span>Center Line</li>
+        </ul></div>
+        <div class="group"><h3>Holes <span>5</span></h3><ul>
+          <li data-name="create drill"><span class="pk free" title="Miễn phí"></span>Create Drill</li>
+          <li data-name="hex screw hole"><span class="pk model" title="Model"></span>Hex Screw Hole</li>
+          <li data-name="create cylinder"><span class="pk free" title="Miễn phí"></span>Create Cylinder</li>
+          <li data-name="cylinder between points"><span class="pk free" title="Miễn phí"></span>Cylinder Between Points</li>
+          <li data-name="thread mark"><span class="pk free" title="Miễn phí"></span>Thread Mark</li>
+        </ul></div>
+        <div class="group"><h3>Fix Model <span>10</span></h3><ul>
+          <li data-name="fill holes"><span class="pk model" title="Model"></span>Fill Holes</li>
+          <li data-name="change hole diameter"><span class="pk model" title="Model"></span>Change Hole Diameter</li>
+          <li data-name="delete fillets"><span class="pk model" title="Model"></span>Delete Fillets</li>
+          <li data-name="delete chamfers"><span class="pk model" title="Model"></span>Delete Chamfers</li>
+          <li data-name="delete faces"><span class="pk model" title="Model"></span>Delete Faces</li>
+          <li data-name="delete identical"><span class="pk model" title="Model"></span>Delete Identical</li>
+          <li data-name="change fillet radius"><span class="pk model" title="Model"></span>Change Fillet Radius</li>
+          <li data-name="corner design"><span class="pk model" title="Model"></span>Corner Design</li>
+          <li data-name="deburr edges"><span class="pk model" title="Model"></span>Deburr Edges</li>
+          <li data-name="round edges"><span class="pk model" title="Model"></span>Round Edges</li>
+        </ul></div>
+        <div class="group"><h3>Analyze <span>8</span></h3><ul>
+          <li data-name="nesting preview"><span class="pk analyze" title="Analyze"></span>Nesting Preview</li>
+          <li data-name="part analyzer"><span class="pk analyze" title="Analyze"></span>Part Analyzer</li>
+          <li data-name="measure 3d"><span class="pk analyze" title="Analyze"></span>Measure 3D</li>
+          <li data-name="geometric properties"><span class="pk analyze" title="Analyze"></span>Geometric Properties</li>
+          <li data-name="body normalize"><span class="pk model" title="Model"></span>Body Normalize</li>
+          <li data-name="move to origin"><span class="pk free" title="Miễn phí"></span>Move To Origin</li>
+          <li data-name="bom"><span class="pk analyze" title="Analyze"></span>BOM</li>
+          <li data-name="weight calculator"><span class="pk analyze" title="Analyze"></span>Weight Calculator</li>
+        </ul></div>
+        <div class="group"><h3>Surface <span>7</span></h3><ul>
+          <li data-name="translucency"><span class="pk free" title="Miễn phí"></span>Translucency</li>
+          <li data-name="quick color"><span class="pk free" title="Miễn phí"></span>Quick Color</li>
+          <li data-name="color holes"><span class="pk free" title="Miễn phí"></span>Color Holes</li>
+          <li data-name="hole list"><span class="pk free" title="Miễn phí"></span>Hole List</li>
+          <li data-name="check interference"><span class="pk free" title="Miễn phí"></span>Check Interference</li>
+          <li data-name="check bodies"><span class="pk free" title="Miễn phí"></span>Check Bodies</li>
+          <li data-name="clear highlights"><span class="pk free" title="Miễn phí"></span>Clear Highlights</li>
+        </ul></div>
+        <div class="group"><h3>WCS <span>4</span></h3><ul>
+          <li data-name="wcs to face"><span class="pk free" title="Miễn phí"></span>WCS to Face</li>
+          <li data-name="wcs to face corner"><span class="pk free" title="Miễn phí"></span>WCS to Face Corner</li>
+          <li data-name="wcs to stock corner"><span class="pk free" title="Miễn phí"></span>WCS to Stock Corner</li>
+          <li data-name="wcs to stock center"><span class="pk free" title="Miễn phí"></span>WCS to Stock Center</li>
+        </ul></div>
+        <div class="group"><h3>Layers <span>8</span></h3><ul>
+          <li data-name="show all layers"><span class="pk free" title="Miễn phí"></span>Show All Layers</li>
+          <li data-name="hide all layers"><span class="pk free" title="Miễn phí"></span>Hide All Layers</li>
+          <li data-name="previous layer"><span class="pk free" title="Miễn phí"></span>Previous Layer</li>
+          <li data-name="next layer"><span class="pk free" title="Miễn phí"></span>Next Layer</li>
+          <li data-name="reset layer"><span class="pk free" title="Miễn phí"></span>Reset Layer</li>
+          <li data-name="move to layer"><span class="pk free" title="Miễn phí"></span>Move To Layer</li>
+          <li data-name="one body per layer"><span class="pk free" title="Miễn phí"></span>One Body per Layer</li>
+          <li data-name="show all objects"><span class="pk free" title="Miễn phí"></span>Show All Objects</li>
+        </ul></div>
+        <div class="group"><h3>Data <span>6</span></h3><ul>
+          <li data-name="export parasolid"><span class="pk free" title="Miễn phí"></span>Export Parasolid</li>
+          <li data-name="save backup"><span class="pk free" title="Miễn phí"></span>Save Backup</li>
+          <li data-name="open part folder"><span class="pk free" title="Miễn phí"></span>Open Part Folder</li>
+          <li data-name="copy view image"><span class="pk free" title="Miễn phí"></span>Copy View Image</li>
+          <li data-name="model tools help"><span class="pk free" title="Miễn phí"></span>Model Tools Help</li>
+          <li data-name="license info"><span class="pk free" title="Miễn phí"></span>License Info</li>
+        </ul></div>
+      </div>
+    </section>
+    <section class="tab-block" id="tc-cam">
+      <h2>TC CAM <small>24 nút</small></h2>
+      <p class="tab-lead">Từ hình học đến chương trình gia công: tạo nguyên công, quản lý, kiểm tra, xuất phiếu.</p>
+      <div class="groups">
+        <div class="group"><h3>Auto <span>4</span></h3><ul>
+          <li data-name="autocam"><span class="pk cam" title="CAM"></span>AutoCAM</li>
+          <li data-name="auto mill"><span class="pk cam" title="CAM"></span>Auto Mill</li>
+          <li data-name="auto drill"><span class="pk cam" title="CAM"></span>Auto Drill</li>
+          <li data-name="part boundaries"><span class="pk cam" title="CAM"></span>Part Boundaries</li>
+        </ul></div>
+        <div class="group"><h3>Setup <span>4</span></h3><ul>
+          <li data-name="part origin"><span class="pk cam" title="CAM"></span>Part Origin</li>
+          <li data-name="add stock"><span class="pk cam" title="CAM"></span>Add Stock</li>
+          <li data-name="quick template"><span class="pk cam" title="CAM"></span>Quick Template</li>
+          <li data-name="op faces"><span class="pk cam" title="CAM"></span>Op Faces</li>
+        </ul></div>
+        <div class="group"><h3>Program <span>8</span></h3><ul>
+          <li data-name="cam manager"><span class="pk cam" title="CAM"></span>CAM Manager</li>
+          <li data-name="quick ops"><span class="pk cam" title="CAM"></span>Quick Ops</li>
+          <li data-name="sort ops"><span class="pk cam" title="CAM"></span>Sort Ops</li>
+          <li data-name="generate / check"><span class="pk cam" title="CAM"></span>Generate / Check</li>
+          <li data-name="sync cutting data"><span class="pk cam" title="CAM"></span>Sync Cutting Data</li>
+          <li data-name="finish program"><span class="pk cam" title="CAM"></span>Finish Program</li>
+          <li data-name="show analysis"><span class="pk cam" title="CAM"></span>Show Analysis</li>
+          <li data-name="cam batch rename"><span class="pk cam" title="CAM"></span>CAM Batch Rename</li>
+        </ul></div>
+        <div class="group"><h3>Toolpath <span>5</span></h3><ul>
+          <li data-name="spiral down"><span class="pk cam" title="CAM"></span>Spiral Down</li>
+          <li data-name="engrave centerline"><span class="pk cam" title="CAM"></span>Engrave Centerline</li>
+          <li data-name="non-cutting moves"><span class="pk cam" title="CAM"></span>Non-Cutting Moves</li>
+          <li data-name="lift offset"><span class="pk cam" title="CAM"></span>Lift Offset</li>
+          <li data-name="write text"><span class="pk cam" title="CAM"></span>Write Text</li>
+        </ul></div>
+        <div class="group"><h3>Output <span>3</span></h3><ul>
+          <li data-name="info panel"><span class="pk free" title="Miễn phí"></span>Info Panel</li>
+          <li data-name="shop doc"><span class="pk cam" title="CAM"></span>Shop Doc</li>
+          <li data-name="quote"><span class="pk cam" title="CAM"></span>Quote</li>
+        </ul></div>
+      </div>
+    </section>
+    <section class="tab-block" id="tc-drawing">
+      <h2>TC Drawing <small>14 nút</small></h2>
+      <p class="tab-lead">Tạo bản vẽ, ghi kích thước, bảng toạ độ lỗ, dung sai.</p>
+      <div class="groups">
+        <div class="group"><h3>Auto <span>4</span></h3><ul>
+          <li data-name="auto drawing"><span class="pk drawing" title="Drawing"></span>Auto Drawing</li>
+          <li data-name="quick export lines"><span class="pk drawing" title="Drawing"></span>Quick Export Lines</li>
+          <li data-name="build 3d from views"><span class="pk drawing" title="Drawing"></span>Build 3D from Views</li>
+          <li data-name="check drawing"><span class="pk drawing" title="Drawing"></span>Check Drawing</li>
+        </ul></div>
+        <div class="group"><h3>Dimension <span>7</span></h3><ul>
+          <li data-name="dimension all"><span class="pk drawing" title="Drawing"></span>Dimension All</li>
+          <li data-name="view dimensions"><span class="pk drawing" title="Drawing"></span>View Dimensions</li>
+          <li data-name="hole diameter"><span class="pk drawing" title="Drawing"></span>Hole Diameter</li>
+          <li data-name="thread callout"><span class="pk drawing" title="Drawing"></span>Thread Callout</li>
+          <li data-name="dimension tolerance"><span class="pk drawing" title="Drawing"></span>Dimension Tolerance</li>
+          <li data-name="clear tolerance"><span class="pk drawing" title="Drawing"></span>Clear Tolerance</li>
+          <li data-name="iso depth"><span class="pk drawing" title="Drawing"></span>ISO Depth</li>
+        </ul></div>
+        <div class="group"><h3>Tables and Tolerance <span>3</span></h3><ul>
+          <li data-name="feature coordinate table"><span class="pk drawing" title="Drawing"></span>Feature Coordinate Table</li>
+          <li data-name="wire edm coordinates"><span class="pk drawing" title="Drawing"></span>Wire EDM Coordinates</li>
+          <li data-name="drawing feature visibility"><span class="pk drawing" title="Drawing"></span>Drawing Feature Visibility</li>
+        </ul></div>
+      </div>
+    </section>
+
+
+    <section class="tab-block" id="goi">
+      <h2>Gói và giá</h2>
+      <p class="tab-lead">Nút miễn phí chạy không cần giấy phép. Bốn gói trả phí mở thêm nút theo nhóm việc.</p>
+      <div class="pkgs">
+        <div class="pkg"><h3><span class="pk free"></span>Miễn phí</h3><b>39</b><p>Chọn tương tự, dựng lỗ, trụ, điện cực, kiểm tra va chạm, lớp, WCS, Info Panel.</p></div>
+        <div class="pkg"><h3><span class="pk model"></span>Model</h3><b>16</b><p>Chọn thông minh, sửa khối hàng loạt: xoá bo, vát, lấp lỗ, đổi đường kính, Body Normalize.</p></div>
+        <div class="pkg"><h3><span class="pk analyze"></span>Analyze</h3><b>6</b><p>Part Analyzer, Nesting Preview, đo 3D, BOM, tính khối lượng.</p></div>
+        <div class="pkg"><h3><span class="pk drawing"></span>Drawing</h3><b>14</b><p>Auto Drawing, ghi kích thước, bảng toạ độ lỗ, dung sai, dựng khối từ bản vẽ.</p></div>
+        <div class="pkg"><h3><span class="pk cam"></span>CAM</h3><b>23</b><p>AutoCAM, Auto Mill, Auto Drill, CAM Manager, đồng bộ dữ liệu cắt, phiếu gia công.</p></div>
+      </div>
+      <p>Giá và cách cấp giấy phép: <a href="/#lien-he">liên hệ</a> để được báo theo số máy và gói cần dùng.</p>
+    </section>
+
+    <section class="next">
+      <h2>Muốn thử trên chi tiết của bạn?</h2>
+      <p>Gửi tên gói cần dùng, phiên bản NX và loại chi tiết. Các hướng dẫn và code Post NX miễn phí nằm ở mục <a href="/huong-dan/">Hướng dẫn</a>.</p>
+      <p><a class="btn" href="/#lien-he">Liên hệ</a> <a class="btn ghost" href="/video/">Xem video</a></p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 ThanhCAM · Danh sách nút lấy từ ribbon ThanhCAM cho NX 12; kiểm tra kết quả trong NX trước khi dùng cho sản xuất. · <a href="/#lien-he">Liên hệ</a></div></footer>
+  <script>
+    (function () {
+      var q = document.getElementById('q'); if (!q) return;
+      var items = [].slice.call(document.querySelectorAll('.group li'));
+      q.addEventListener('input', function () {
+        var v = q.value.trim().toLowerCase();
+        items.forEach(function (li) { li.classList.toggle('hide', v && li.dataset.name.indexOf(v) < 0); });
+        [].forEach.call(document.querySelectorAll('.group'), function (g) { g.classList.toggle('hide', v && !g.querySelector('li:not(.hide)')); });
+      });
+    })();
+  </script>
+</body>
+</html>
